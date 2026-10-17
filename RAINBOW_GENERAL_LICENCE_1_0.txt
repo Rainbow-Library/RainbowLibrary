@@ -644,8 +644,3 @@ Written permission should be obtained before Rainbow Library Assets are incorpor
 discord.gg/rainbowlibrary
 rainbow-library.org
 
-### Legal Review
-
-This document is intended as a licensing and safeguarding-policy template.
-
-Before adoption as a legally binding licence, it should be reviewed by qualified legal counsel familiar with the applicable jurisdiction, particularly regarding copyright, termination rights, privacy, defamation, discrimination law, contractual enforceability, safeguarding procedures, evidence handling, and jurisdiction.
