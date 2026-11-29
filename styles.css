@@ -82,3 +82,22 @@
     height: auto !important;
   }
 }
+
+.card .read-more{margin-top:1rem}
+
+
+/* Article navigation/language patch */
+.nav a,
+.nav a.active,
+.nav a:hover { font-weight: 800 !important; }
+.language-switcher button:not([data-lang]) {
+  font-size: 1.35rem !important;
+}
+.language-switcher button:not([data-lang])::before { content: none !important; }
+.article-list .card h3,
+.article-list .card p,
+.article-list .card .eyebrow { font-weight: inherit; }
+
+
+/* Unified navigation weight: keep article pages visually consistent with the main site. */
+.site-header .nav a, .site-header .nav a.active, .site-header .nav a:hover{font-weight:700 !important;}
