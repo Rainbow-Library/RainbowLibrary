@@ -240,10 +240,14 @@ function zoomAt(requested, from, to = from) {
   const matrix = svg.getScreenCTM();
   if (!matrix) return;
   const next = clamp(requested,1,zoomLevels.at(-1));
-  const scale = matrix.a;
+  // The screen transform already includes the current viewBox origin.
+  const anchorX = (from.x-matrix.e)/matrix.a;
+  const anchorY = (from.y-matrix.f)/matrix.d;
+  const targetX = (to.x-matrix.e)/matrix.a;
+  const targetY = (to.y-matrix.f)/matrix.d;
   const factor = zoom/next;
-  left += ((from.x-matrix.e) - (to.x-matrix.e)*factor)/scale;
-  topEdge += ((from.y-matrix.f) - (to.y-matrix.f)*factor)/scale;
+  left = anchorX - (targetX-left)*factor;
+  topEdge = anchorY - (targetY-topEdge)*factor;
   zoom = next;
   clearHover();
   updateView();
