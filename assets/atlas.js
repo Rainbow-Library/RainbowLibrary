@@ -67,8 +67,10 @@ function orgCard(org, showLocation) {
   card.append(element("h3", "", org.name), element("p", "", org.description));
   card.querySelector("p").lang = "en";
   const bottom = element("div", "org-foot");
-  const focused = org.focus === "Trans";
-  bottom.append(element("span", "focus-chip" + (focused ? "" : " broad"), focused ? tr("Trans-focused") : "LGBTQ+"));
+  for (const focus of [org.focus, org.alsoFocus].filter(Boolean)) {
+    const focused = focus === "Trans";
+    bottom.append(element("span", "focus-chip" + (focused ? "" : " broad"), focused ? tr("Trans-focused") : "LGBTQ+"));
+  }
   const link = externalLink(org.url, "", "giving-link");
   link.append(icon("heart"), document.createTextNode(tr(org.linkLabel || "Giving page")));
   link.setAttribute("aria-label", "Visit the giving page for " + org.name + " (opens in a new tab)");
@@ -210,40 +212,65 @@ byId("country-dialog").addEventListener("close", () => {
 
 const full = { width: 1000, height: 452 };
 const zoomLevels = [1,1.6,2.5,4,6.4,10];
-let zoomStep = 0, left = 0, topEdge = 0;
+let zoom = 1, left = 0, topEdge = 0;
 let drag = null, suppressClickUntil = 0;
 function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
 function updateView(announce = false) {
-  const zoom = zoomLevels[zoomStep];
   const w = full.width / zoom, h = full.height / zoom;
   left = clamp(left,0, full.width-w);
   topEdge = clamp(topEdge,0,full.height-h);
   svg.setAttribute("viewBox", [left,topEdge,w,h].join(" "));
   svg.classList.toggle("zoomed", zoom > 1);
-  byId("zoom-in").disabled = zoomStep === zoomLevels.length-1;
-  byId("zoom-out").disabled = zoomStep === 0;
+  byId("zoom-in").disabled = zoom >= zoomLevels.at(-1);
+  byId("zoom-out").disabled = zoom <= 1;
   for (const {marker,x,y} of markers) marker.setAttribute("transform", "translate(" + x + " " + y + ") scale(" + (1/zoom) + ")");
   if (announce) byId("zoom-status").textContent = "Map zoom " + Math.round(zoom*100) + " percent.";
 }
 function moveZoom(step) {
   clearHover();
-  const next = clamp(zoomStep + step,0,zoomLevels.length-1);
-  if (next === zoomStep) return;
-  const before = zoomLevels[zoomStep], after = zoomLevels[next];
-  left += (full.width/before - full.width/after)/2;
-  topEdge += (full.height/before - full.height/after)/2;
-  zoomStep = next;
+  const next = step > 0 ? zoomLevels.find(level => level > zoom) : [...zoomLevels].reverse().find(level => level < zoom);
+  if (next === undefined) return;
+  left += (full.width/zoom - full.width/next)/2;
+  topEdge += (full.height/zoom - full.height/next)/2;
+  zoom = next;
   updateView(true);
 }
+// Keep the country under the cursor or pinch midpoint in place as the view changes.
+function zoomAt(requested, from, to = from) {
+  const matrix = svg.getScreenCTM();
+  if (!matrix) return;
+  const next = clamp(requested,1,zoomLevels.at(-1));
+  const scale = matrix.a;
+  const factor = zoom/next;
+  left += ((from.x-matrix.e) - (to.x-matrix.e)*factor)/scale;
+  topEdge += ((from.y-matrix.f) - (to.y-matrix.f)*factor)/scale;
+  zoom = next;
+  clearHover();
+  updateView();
+}
+svg.addEventListener("wheel", event => {
+  if (!event.deltaY) return;
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? svg.clientHeight : 1;
+  const next = clamp(zoom*Math.exp(-clamp(event.deltaY*unit,-600,600)/500),1,zoomLevels.at(-1));
+  if (next === zoom) return;
+  event.preventDefault();
+  zoomAt(next,{x:event.clientX,y:event.clientY});
+}, {passive:false});
+const touches = new Map();
+let pinchGesture = false;
+function touchPair() {
+  const [a,b] = touches.values();
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.hypot(a.x-b.x,a.y-b.y)};
+}
 function resetMap() {
-  zoomStep = 0; left = 0; topEdge = 0;
+  zoom = 1; left = 0; topEdge = 0;
   clearHover(); updateView(true);
 }
 byId("zoom-in").addEventListener("click", () => moveZoom(1));
 byId("zoom-out").addEventListener("click", () => moveZoom(-1));
 byId("map-reset").addEventListener("click", resetMap);
 svg.addEventListener("keydown", (event) => {
-  const step = 55 / zoomLevels[zoomStep];
+  const step = 55 / zoom;
   switch(event.key) {
     case "+": case "=": moveZoom(1); break;
     case "-": moveZoom(-1); break;
@@ -258,10 +285,32 @@ svg.addEventListener("keydown", (event) => {
   event.preventDefault();
 });
 svg.addEventListener("pointerdown", (event) => {
-  if (!zoomStep || !event.isPrimary || event.button !== 0) return;
+  if (event.pointerType === "touch") {
+    touches.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if (touches.size >= 2) {
+      pinchGesture = true;
+      drag = null;
+      svg.classList.remove("dragging");
+      clearHover();
+      for (const id of touches.keys()) svg.setPointerCapture(id);
+      return;
+    }
+  }
+  if (zoom === 1 || !event.isPrimary || event.button !== 0) return;
   drag = { id:event.pointerId, x:event.clientX, y:event.clientY, left, top:topEdge, started:false };
 });
 svg.addEventListener("pointermove", (event) => {
+  if (touches.has(event.pointerId)) {
+    const before = touches.size === 2 ? touchPair() : null;
+    touches.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if (pinchGesture) {
+      if (before && before.distance > 0) {
+        const after = touchPair();
+        zoomAt(zoom*after.distance/before.distance,before,after);
+      }
+      return;
+    }
+  }
   if (drag && drag.id === event.pointerId) {
     const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
     if (Math.hypot(dx,dy) >= 5 && !drag.started) {
@@ -281,6 +330,10 @@ svg.addEventListener("pointermove", (event) => {
   if (event.pointerType !== "touch") setTooltip(event.target.closest("[data-code]")?.dataset.code,event.clientX,event.clientY);
 });
 function stopDrag(event) {
+  if (touches.delete(event.pointerId) && pinchGesture) {
+    if (touches.size === 0) pinchGesture = false;
+    suppressClickUntil = performance.now()+320;
+  }
   if (!drag || drag.id !== event.pointerId) return;
   if (drag.started) suppressClickUntil = performance.now() + 320;
   drag = null;
@@ -289,10 +342,10 @@ function stopDrag(event) {
 }
 window.addEventListener("pointerup", stopDrag);
 window.addEventListener("pointercancel", stopDrag);
-window.addEventListener("blur", () => { drag = null; svg.classList.remove("dragging"); clearHover(); });
+window.addEventListener("blur", () => { touches.clear(); pinchGesture = false; drag = null; svg.classList.remove("dragging"); clearHover(); });
 svg.addEventListener("pointerleave", () => { if (!drag?.started) clearHover(); });
 svg.addEventListener("click", event => {
-  if (performance.now() < suppressClickUntil) return;
+  if (pinchGesture || performance.now() < suppressClickUntil) return;
   const code = event.target.closest("[data-code]")?.dataset.code;
   if (code) showCountry(code);
   else clearHover();
@@ -390,7 +443,7 @@ function renderDirectory(announce = false, focusIndex = -1) {
   const words = fold(search.value).split(/\s+/).filter(Boolean);
   filtered = directory.filter(org =>
     (!regionFilter.value || countries[org.country].region === regionFilter.value)
-    && (!focusFilter.value || org.focus === focusFilter.value)
+    && (!focusFilter.value || org.focus === focusFilter.value || org.alsoFocus === focusFilter.value)
     && words.every(word => searchable.get(org).includes(word))
   );
   const visible = filtered.slice(0,pageSize);

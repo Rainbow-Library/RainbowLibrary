@@ -160,10 +160,11 @@ window.RL_ORGANIZATIONS = [
   {
     "country": "DE",
     "name": "Rainbow Library",
-    "description": "Hosts art classes and peer support in VRChat. Patreon contributions help its RLAID program buy food for community members.",
+    "description": "Rainbow Library offers LGBTQ+ and trans people a safe space in VRChat for voice training, education, art classes and peer support. Patreon contributions help its RLAID program to buy food for the transgender and lgbtq community members.",
     "focus": "LGBTQ+",
     "url": "https://www.patreon.com/cw/RainbowLibrary",
-    "linkLabel": "Patreon"
+    "linkLabel": "Patreon",
+    "alsoFocus": "Trans"
   },
   {
     "country": "DE",

@@ -25,7 +25,7 @@
 .select-chevron {position:absolute;right:10px;width:13px;height:13px}
 .country-select {width:200px;max-width:55%}
 .map-stage {isolation:isolate;position:relative;overflow:hidden;background:#eef4f7;border-block:1px solid #d7e1e6;min-height:clamp(295px,28vw,405px);flex:1}
-#world-svg {display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#world-svg {display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #world-svg.zoomed {cursor:grab;touch-action:none}
 #world-svg.dragging,#world-svg.dragging [data-code] {cursor:grabbing}
 .graticule {fill:none;stroke:#b1c1cb;stroke-width:.68;stroke-dasharray:2.4 3.3;opacity:.73;pointer-events:none}
