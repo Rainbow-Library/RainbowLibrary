@@ -113,3 +113,54 @@ a.read-more:hover,.article-card:hover .read-more,.article-card:focus-visible .re
 
 /* Press kit — consistent with the site's pastel panels. */
 .press-kit .press-intro{font-weight:700;color:var(--muted);margin:18px 0 0}.press-kit .press-heading{margin-top:54px}.press-kit .press-boilerplate p:last-child{margin-bottom:0}.press-kit .press-gallery .press-image-link{display:block}.press-kit .press-gallery img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;background:var(--soft)}.press-kit .press-image-meta,.press-kit .press-credit{font-size:.9rem;color:var(--muted)}.press-kit .press-credit{margin-top:20px}.press-contact-section{padding-top:0}
+
+/* Mobile calendar: allow the whole week to flow with the page. */
+@media (max-width: 760px) {
+  .rainbow-calendar {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    background: #806344 url('../media/rainbow-calendar-background.webp') center / cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    padding: 24px clamp(16px, 5cqw, 32px) 16px;
+  }
+  .calendar-board {
+    position: static;
+    inset: auto;
+    overflow: visible;
+    width: 100%;
+    min-width: 0;
+    font-size: .875rem;
+  }
+  #calendar-events { min-width: 0; }
+  #calendar-status { font-size: .875rem; overflow-wrap: anywhere; }
+  .calendar-day { margin: 0 0 1rem; }
+  .calendar-day:last-child { margin-bottom: 0; }
+  .calendar-weekday { font-size: 1rem; margin-bottom: .35rem; }
+  .calendar-event {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: 'date time' 'name name' 'duration room';
+    font-size: .875rem;
+    gap: .22rem .65rem;
+    line-height: 1.4;
+    padding: .5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.18);
+  }
+  .calendar-event:last-child { border-bottom: 0; }
+  .calendar-event-date { grid-area: date; }
+  .calendar-event-date::before { content: '🌈 '; }
+  .calendar-event-name { grid-area: name; min-width: 0; overflow-wrap: anywhere; }
+  .calendar-event-time { grid-area: time; justify-self: end; }
+  .calendar-duration { grid-area: duration; }
+  .calendar-room { grid-area: room; justify-self: end; white-space: normal; text-align: right; overflow-wrap: anywhere; }
+  .calendar-duration, .calendar-room { font-size: .8rem; }
+  .calendar-footer {
+    position: static;
+    inset: auto;
+    margin: 1rem 0 0;
+    font-size: .75rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
