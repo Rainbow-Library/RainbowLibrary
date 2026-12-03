@@ -231,4 +231,10 @@
   <url>
     <loc>https://rainbowlibrary.github.io/vrchat.html</loc>
   </url>
+  <url>
+    <loc>https://rainbowlibrary.github.io/press-kit.html</loc>
+    <image:image><image:loc>https://rainbowlibrary.github.io/media/RainbowLibraryVRC_library-towers-and-courtyard-sculpture.webp</image:loc></image:image>
+    <image:image><image:loc>https://rainbowlibrary.github.io/media/RainbowLibraryVRC_community-group-portrait-by-mural.webp</image:loc></image:image>
+    <image:image><image:loc>https://rainbowlibrary.github.io/media/RainbowLibraryVRC_audience-on-rainbow-lecture-benches.webp</image:loc></image:image>
+  </url>
 </urlset>
