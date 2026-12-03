@@ -1,4 +1,4 @@
-// Giving routes published by the listed organizations. Directory edition: 29 November 2026.
+// Giving routes published by the listed organizations. Directory edition: 3 December 2026.
 // channelUrl is the Library's own public fundraiser. Set feedUrl to a public HTTPS JSON feed,
 // or to a same-origin relative path when hosting. Never put provider access tokens here.
 // Only publish settled gifts to this fundraiser with permission to display them. Omit private and
@@ -78,6 +78,13 @@ window.RL_ORGANIZATIONS = [
     "focus": "LGBTQ+",
     "url": "https://unibam.org/",
     "linkLabel": "How to give"
+  },
+  {
+    "country": "CA",
+    "name": "Connect Fund",
+    "description": "Funds gender-affirming healthcare costs not covered by provincial systems, paying partner care providers directly for eligible services.",
+    "focus": "Trans",
+    "url": "https://www.connectfund.org/donate"
   },
   {
     "country": "CA",
@@ -225,10 +232,45 @@ window.RL_ORGANIZATIONS = [
   },
   {
     "country": "GB",
+    "name": "Gendered Intelligence",
+    "description": "A trans-led charity providing youth and community support, education and advocacy for trans people.",
+    "focus": "Trans",
+    "url": "https://genderedintelligence.co.uk/donations"
+  },
+  {
+    "country": "GB",
+    "name": "LGBT Foundation",
+    "description": "A health and wellbeing charity offering support, information and services to LGBTQ+ people across the UK.",
+    "focus": "LGBTQ+",
+    "url": "https://www.justgiving.com/charity/lgbtfdn"
+  },
+  {
+    "country": "GB",
     "name": "Mermaids",
     "description": "Runs a support line and community groups for trans young people and their families.",
     "focus": "Trans",
     "url": "https://mermaidsuk.org.uk/donate/"
+  },
+  {
+    "country": "GB",
+    "name": "Terrence Higgins Trust",
+    "description": "Supports people living with HIV, promotes sexual health and testing, and works to reduce HIV stigma and discrimination.",
+    "focus": "LGBTQ+",
+    "url": "https://www.justgiving.com/charity/TerrenceHiggins"
+  },
+  {
+    "country": "GB",
+    "name": "The OutHouse",
+    "description": "Offers LGBTQ+ social groups, peer support, counselling and education in the Colchester area.",
+    "focus": "LGBTQ+",
+    "url": "https://theouthouse.org.uk/donate/"
+  },
+  {
+    "country": "GB",
+    "name": "TransActual",
+    "description": "Provides information on trans rights and healthcare, shares lived experiences and advocates for improved policy and services.",
+    "focus": "Trans",
+    "url": "https://transactual.org.uk/get-involved/"
   },
   {
     "country": "GH",

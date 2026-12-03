@@ -61,6 +61,16 @@
       }
     }
   }
+  const featured=document.getElementById("featured-articles");
+  const pool=document.getElementById("featured-article-pool");
+  if(featured && pool){
+    const cards=[...pool.content.querySelectorAll(".article-card")];
+    for(let i=cards.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [cards[i],cards[j]]=[cards[j],cards[i]];
+    }
+    featured.replaceChildren(...cards.slice(0,3).map(card=>card.cloneNode(true)));
+  }
   setArticleCopy();
   applyStaticTranslations();
   for (const button of document.querySelectorAll(".language-switcher button")) {
@@ -115,11 +125,13 @@
     if(!opener||location.protocol==="file:")continue;
     opener.addEventListener("click",event=>{
       if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+      const id=video.dataset.artPlayer;
+      if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;
       event.preventDefault();
       const frame=document.createElement("iframe");
-      frame.title=text("Art class video");
-      frame.src="https://www.youtube-nocookie.com/embed/TBawL9aNZ-4?autoplay=1";
-      frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.title=opener.getAttribute("aria-label") || "YouTube video";
+      frame.src="https://www.youtube.com/embed/"+id+"?autoplay=1";
+      frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
       frame.referrerPolicy="strict-origin-when-cross-origin";frame.allowFullscreen=true;
       video.replaceChildren(frame);frame.focus();
     });
