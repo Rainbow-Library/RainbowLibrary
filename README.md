@@ -24,12 +24,19 @@ Rainbow Library aims to reduce isolation, encourage self-expression, preserve kn
 
 Official Links & Socials
 🌍 Website: https://rainbow-library.org
+
 🎮 VRChat: https://vrc.group/RAINBO.3029
+
 💬 Discord: https://discord.gg/rainbowlibrary
+
 ♥ Patreon: https://www.patreon.com/cw/RainbowLibrary
+
 📺 YouTube: https://www.youtube.com/@rainbowlibrarytv
+
 🦋 Bluesky: https://bsky.app/profile/rainbowlibrary.bsky.social
+
 🟣 Twitch: https://www.twitch.tv/rainbowlibrarytv
+
 ♪ TikTok: https://www.tiktok.com/@rainbowlibrarytv
 
 Founded and created by Akimbo.
