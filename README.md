@@ -5,12 +5,6 @@ Rainbow Library is an LGBTQ+ inclusive VRChat community, virtual world and Organ
 
 Founder and Creator: Akimbo
 
-Platform: VRChat
-
-Website: https://rainbow-library.org
-
-VRChat Group: https://vrc.group/RAINBO.3029
-
 
 Features
 Community Library – Explore books, LGBTQ+ history, literature, and educational resources.
