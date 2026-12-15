@@ -1,4 +1,4 @@
-Rainbow Library – A transgender and LGBTQ Organisation
+Rainbow Library - A transgender and LGBTQ Organisation
 A welcoming virtual space for learning, connection, creativity, and community.
 
 Rainbow Library is an LGBTQ+ inclusive VRChat community, virtual world and Organisation, created to provide a safe, welcoming environment where people can meet, learn, express themselves, and feel at home.
