@@ -7,19 +7,19 @@ Founder and Creator: Akimbo
 
 
 Features
-Community Library – Explore books, LGBTQ+ history, literature, and educational resources.
+Community Library - Explore books, LGBTQ+ history, literature, and educational resources.
 
-Education – Lectures, workshops, learning sessions, and excursions.
+Education - Lectures, workshops, learning sessions, and excursions.
 
-Voice Training – Supportive sessions for self-expression and confidence.
+Voice Training - Supportive sessions for self-expression and confidence.
 
-Community Hangouts – Coffee hours, conversations, and social gatherings.
+Community Hangouts - Coffee hours, conversations, and social gatherings.
 
-Music & Entertainment – Karaoke, performances, music, and creative spaces.
+Music & Entertainment - Karaoke, performances, music, and creative spaces.
 
-Safe Community – Moderation, safeguarding, and an anti-harassment approach.
+Safe Community - Moderation, safeguarding, and an anti-harassment approach.
 
-Relaxation Spaces – Gardens and quiet areas for peaceful conversations.
+Relaxation Spaces - Gardens and quiet areas for peaceful conversations.
 
 Our Mission
 To empower transgender and LGBTQ+ people through education, advocacy, peer support, and meaningful community.
