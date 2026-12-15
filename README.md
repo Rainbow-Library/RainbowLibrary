@@ -23,6 +23,7 @@ To empower transgender and LGBTQ+ people through education, advocacy, peer suppo
 Rainbow Library aims to reduce isolation, encourage self-expression, preserve knowledge, and create a place where everyone deserves to feel welcome and respected.
 
 Official Links & Socials
+
 🌍 Website: https://rainbow-library.org
 
 🎮 VRChat: https://vrc.group/RAINBO.3029
