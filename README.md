@@ -40,7 +40,6 @@ Official Links & Socials
 
 ♪ TikTok: https://www.tiktok.com/@rainbowlibrarytv
 
-Founded and created by Akimbo.
 
 Built with the goal of bringing people together through education, creativity, inclusion, and community.
 
