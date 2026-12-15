@@ -45,6 +45,7 @@ Official Links & Socials
 
 ♪ TikTok: https://www.tiktok.com/@rainbowlibrarytv
 
+X Twitter: https://x.com/RAINB0WLIBRARY
 
 Built with the goal of bringing people together through education, creativity, inclusion, and community.
 
