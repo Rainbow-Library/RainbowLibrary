@@ -36,4 +36,4 @@ Founded and created by Akimbo.
 
 Built with the goal of bringing people together through education, creativity, inclusion, and community.
 
-Empower • Educate • Embrace
+Empower - Educate - Embrace
